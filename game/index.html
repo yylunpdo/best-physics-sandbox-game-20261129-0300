@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Forge — a physics sandbox</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #101623;
+    color: #eef2f7;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    background: #182238;
+    border-bottom: 2px solid #2c3e5e;
+  }
+  header h1 { font-size: 22px; margin: 0; color: #ffd23f; letter-spacing: 1px; }
+  header p { margin: 0; font-size: 13px; color: #9fb2cc; }
+  #toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: #141d2e;
+    border-bottom: 2px solid #2c3e5e;
+  }
+  #toolbar button {
+    background: #24365a;
+    color: #eef2f7;
+    border: 2px solid #3a5178;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #toolbar button:hover { background: #31497a; }
+  #toolbar button.active {
+    background: #ffd23f;
+    color: #1a1a1a;
+    border-color: #ffd23f;
+  }
+  #toolbar .slider-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    font-size: 13px;
+    color: #9fb2cc;
+  }
+  #toolbar input[type="range"] { width: 140px; accent-color: #ffd23f; }
+  main { display: flex; justify-content: center; padding: 12px; }
+  #game {
+    display: block;
+    width: 1280px;
+    max-width: 100%;
+    height: auto;
+    background: #1b2a4a;
+    border: 2px solid #2c3e5e;
+    border-radius: 10px;
+    cursor: crosshair;
+  }
+  #hud {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 8px 16px 14px;
+    font-size: 14px;
+    color: #c8d6ea;
+  }
+  #hud b { color: #ffd23f; }
+  #hud-status { color: #7fd4e6; }
+  footer { padding: 0 16px 16px; font-size: 12px; color: #7d8ea8; }
+  footer kbd {
+    background: #24365a; border: 1px solid #3a5178; border-radius: 4px;
+    padding: 1px 6px; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚒ GRAVITY FORGE</h1>
+  <p>Build it. Break it. Launch it. — a physics sandbox with gravity, joints that snap, wind, gravity wells and bombs.</p>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+<main>
+  <canvas id="game" width="1280" height="800"></canvas>
+</main>
+<div id="hud">
+  <span id="hud-parts"><b>Parts 0</b></span>
+  <span id="hud-fps">FPS 60</span>
+  <span id="hud-tool">Tool: Block</span>
+  <span id="hud-status">Sandbox ready.</span>
+</div>
+<footer>
+  Mouse: click / drag to build &middot; Keys: <kbd>1</kbd>–<kbd>0</kbd> tools, <kbd>W</kbd> well, <kbd>X</kbd> delete,
+  <kbd>R</kbd> rotate, <kbd>Space</kbd> pause, <kbd>C</kbd> clear, <kbd>G</kbd> flip gravity.
+  Gravity slider lives in the toolbar. Deterministic scenes: <kbd>?shot=start</kbd>, <kbd>?shot=play</kbd>, <kbd>?shot=end</kbd> with <kbd>&amp;seed=1</kbd>.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
